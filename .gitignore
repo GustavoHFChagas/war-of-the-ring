@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build & Testing
+dist/
+dist-ssr/
+coverage/
+*.local
+
+# Board game PDFs & copyrighted local reference assets (do not commit)
+*.pdf
+*.PDF
+
+# Logs & OS
+logs
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.swp
