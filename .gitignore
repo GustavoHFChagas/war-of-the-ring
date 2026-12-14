@@ -8,6 +8,7 @@ dist/
 dist-ssr/
 coverage/
 *.local
+*.tsbuildinfo
 
 # Board game PDFs & copyrighted local reference assets (do not commit)
 *.pdf
