@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #0d0b09;
+    --bg-leather: #171310;
+    --bg-parchment-dark: #1f1914;
+    --gold-primary: #d4a853;
+    --gold-bright: #f3d285;
+    --gold-dim: #8a6b31;
+    --fp-blue: #3b78b8;
+    --fp-bright: #6fb2f2;
+    --shadow-crimson: #b91c1c;
+    --shadow-ember: #ea580c;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0d0b09;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(180, 95, 30, 0.14), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(45, 95, 165, 0.1), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 90% 90%, rgba(165, 32, 24, 0.11), transparent 60%);
+    background-attachment: fixed;
+    color: #ebe1cf;
+    min-height: 100vh;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-lore {
+  font-family: 'Crimson Pro', Georgia, serif;
+}
+
+/* Middle-earth ornate surface cards */
+.me-card {
+  background: linear-gradient(165deg, rgba(31, 25, 20, 0.94) 0%, rgba(19, 15, 12, 0.97) 100%);
+  border: 1px solid rgba(212, 168, 83, 0.22);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(243, 210, 133, 0.08);
+}
+
+.me-card-shadow {
+  background: linear-gradient(165deg, rgba(38, 17, 14, 0.93) 0%, rgba(20, 11, 10, 0.97) 100%);
+  border: 1px solid rgba(220, 68, 48, 0.34);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(251, 146, 60, 0.12);
+}
+
+.me-card-fp {
+  background: linear-gradient(165deg, rgba(16, 28, 44, 0.92) 0%, rgba(12, 18, 28, 0.97) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(147, 197, 253, 0.12);
+}
+
+.me-parchment-inset {
+  background: linear-gradient(180deg, rgba(44, 34, 24, 0.72) 0%, rgba(28, 22, 16, 0.82) 100%);
+  border: 1px solid rgba(212, 168, 83, 0.18);
+}
+
+/* Custom animations */
+@keyframes emberPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(234, 88, 12, 0.35), 0 0 24px rgba(185, 28, 28, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6), 0 0 38px rgba(185, 28, 28, 0.35);
+  }
+}
+
+@keyframes ringShimmer {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px rgba(243, 210, 133, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(245, 185, 65, 0.8));
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes diceRoll {
+  0% {
+    transform: rotate(-10deg) scale(0.92);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.animate-ember {
+  animation: emberPulse 3s ease-in-out infinite;
+}
+
+.animate-ring {
+  animation: ringShimmer 3.2s ease-in-out infinite;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dice-roll {
+  animation: diceRoll 0.32s ease-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120e0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 83, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.5);
+}
