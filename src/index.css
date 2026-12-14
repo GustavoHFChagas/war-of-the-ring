@@ -145,3 +145,10 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(212, 168, 83, 0.5);
 }
+
+/* iOS standalone safe-area support (notch / Dynamic Island) */
+@supports (padding-top: env(safe-area-inset-top)) {
+  header {
+    padding-top: env(safe-area-inset-top);
+  }
+}
