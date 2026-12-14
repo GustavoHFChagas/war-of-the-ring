@@ -34,6 +34,29 @@ npm install
 npm run dev
 ```
 
+O app roda em `http://localhost:5173/war-of-the-ring/` (respeitando o base path do GitHub Pages).
+
+## PWA, Suporte Offline & GitHub Pages
+
+O projeto usa `vite-plugin-pwa` com estratégia `autoUpdate` e `base: '/war-of-the-ring/'` para funcionar em modo **standalone** (tela cheia) e **offline** em Android, iOS e Desktop quando publicado em `https://<usuario>.github.io/war-of-the-ring/`.
+
+Para testar o Service Worker e a instalação PWA localmente (build de produção):
+
+```bash
+npm run build
+npm run preview
+```
+
+Em seguida abra `http://localhost:4173/war-of-the-ring/` no Chrome/Edge e verifique **DevTools → Application → Manifest / Service Workers** (e o ícone de instalar na barra de endereços).
+
+### Substituindo ícones (opcional)
+Os ícones PNG gerados com a arte do Um Anel + Olho de Sauron ficam em `public/icons/`:
+- `public/icons/pwa-192x192.png` (192×192, `any`)
+- `public/icons/pwa-512x512.png` (512×512, `any`)
+- `public/icons/pwa-maskable-192x192.png` (192×192, `maskable`)
+- `public/icons/pwa-maskable-512x512.png` (512×512, `maskable`)
+- `public/icons/apple-touch-icon-180x180.png` (180×180, iOS)
+
 ## Validação e Testes
 
 ```bash
